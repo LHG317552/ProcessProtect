@@ -1,39 +1,43 @@
-# À¥ ¸ÞÀÏ Â÷´Ü ½Ã½ºÅÛ ¿£Áø Àü¿ë ÇÁ·Î¼¼½º º¸È£ µå¶óÀÌ¹ö(ProcessProtect.sys)
+# ì›¹ ë©”ì¼ ì°¨ë‹¨ ì‹œìŠ¤í…œ ì—”ì§„ ì „ìš© í”„ë¡œì„¸ìŠ¤ ë³´í˜¸ ë“œë¼ì´ë²„(ProcessProtect)
+-  í•´ë‹¹ ì†”ë£¨ì…˜ì€ Visual Studio 2022 ê¸°ë°˜ìœ¼ë¡œ êµ¬ì„±ëœ ì†”ë£¨ì…˜ìž…ë‹ˆë‹¤.
 
--  ÇØ´ç ¼Ö·ç¼ÇÀº Visual Studio 2022 ±â¹ÝÀ¸·Î ±¸¼ºµÈ ¼Ö·ç¼ÇÀÔ´Ï´Ù.
-
-### ¼Ö·ç¼Ç ¿­±â Àü ÁØºñ»çÇ×
-- Visual Studio 2022 ¼³Ä¡
-- Visual Studio Installer -> Desktop Development with C++ ¿öÅ©·Îµå ¼³Ä¡ 
-#### ¿öÅ©·Îµå ¼³Ä¡½Ã Âü°í
+### ë“œë¼ì´ë²„ì—ì„œ ì œê³µí•˜ëŠ” ê¸°ë³¸ì ì¸ ê¸°ëŠ¥
+ - common.h ì— ì •ì˜ëœ ë°°ì—´ë‚´ì˜ íŒŒì¼ëª…ë“¤ ì¤‘, exe í™•ìž¥ìž íŒŒì¼ì˜` í”„ë¡œì„¸ìŠ¤ ì¢…ë£Œë¥¼ ë°©ì§€(ìž‘ì—…ê´€ë¦¬ìžë¡œ í…ŒìŠ¤íŠ¸ ê°€ëŠ¥)
+ - common.h ì— ì •ì˜ëœ ë°°ì—´ë‚´ì˜ íŒŒì¼ëª…ì„ ê°€ì§„ ëª¨ë“  í™•ìž¥ìž íŒŒì¼ì„ ë³´í˜¸
+ - ë“œë¼ì´ë²„ ì„œë¹„ìŠ¤ ì¢…ë£Œ ë° ì‚­ì œ ì‚¬ìš©ìžê°€ ìž„ì˜ë¡œ ì¢…ë£Œí•  ìˆ˜ ì—†ë„ë¡ í•˜ë˜,
+ - ê´€ë¦¬ìžì—ê²Œ ì œê³µë˜ëŠ” íŠ¹ì • í”„ë¡œê·¸ëž¨ìœ¼ë¡œë§Œ ì¢…ë£Œë˜ë„ë¡ í•˜ëŠ” ê¸°ëŠ¥ ì œê³µ (MakeProcessProtectStoppeable í”„ë¡œì íŠ¸ README.md ì°¸ì¡°)
+### ì†”ë£¨ì…˜ ì—´ê¸° ì „ ì¤€ë¹„ì‚¬í•­
+- Visual Studio 2022 ì„¤ì¹˜
+- Visual Studio Installer -> Desktop Development with C++ ì›Œí¬ë¡œë“œ ì„¤ì¹˜ 
+#### ì›Œí¬ë¡œë“œ ì„¤ì¹˜ì‹œ ì°¸ê³ 
 - https://learn.microsoft.com/ko-kr/cpp/build/walkthrough-creating-and-using-a-dynamic-link-library-cpp?view=msvc-170
-- [°³º° ±¸¼º ¿ä¼Ò] -> [Windows 10 OR 11 SDK(¿øÇÏ´Â ¹öÀü)] ¼³Ä¡
-- WDK ¼³Ä¡ (Âü°í: https://learn.microsoft.com/ko-kr/windows-hardware/drivers/other-wdk-downloads)
+- [ê°œë³„ êµ¬ì„± ìš”ì†Œ] -> [Windows 10 OR 11 SDK(ì›í•˜ëŠ” ë²„ì „)] ì„¤ì¹˜
+- WDK ì„¤ì¹˜ (ì°¸ê³ : https://learn.microsoft.com/ko-kr/windows-hardware/drivers/other-wdk-downloads)
 
-#### ¼Ö·ç¼Ç ¿©´Â ¹ý
-- Visual Studio 2022 ½ÃÀÛ -> ÇÁ·ÎÁ§Æ® ¶Ç´Â ¼Ö·ç¼Ç ¿­±â -> ÇÁ·ÎÁ§Æ® Æú´õ³»ÀÇ ProcessProtect.sln ¿­±â
+#### ì†”ë£¨ì…˜ ì—¬ëŠ” ë²•
+- Visual Studio 2022 ì‹œìž‘ -> í”„ë¡œì íŠ¸ ë˜ëŠ” ì†”ë£¨ì…˜ ì—´ê¸° -> í”„ë¡œì íŠ¸ í´ë”ë‚´ì˜ ProcessProtect.sln ì—´ê¸°
 
-#### ¼Ö·ç¼Ç ºôµå ÇÏ´Â ¹ý
-- ÇÁ·ÎÁ§Æ® -> ¼Ó¼º -> ¸µÄ¿ -> ¸í·ÉÁÙ -> Ãß°¡¿É¼ÇÄ­¿¡ "/integritycheck "ÀÔ·Â ÈÄ ÀúÀå
-- °³¹ßÀÚ PowerShell¿¡ "msbuild ProcessProtect.sln /p:Configuration=Release,Platform=x64" ÀÔ·Â
-- ÀÌ´ë·Î ÇßÀ» ¶§ ¾ÈµÇ¸é ¸ÞÀÏ ºÎÅ¹µå¸³´Ï´Ù.(gusrldlqslek@gmail.com)
+#### ì†”ë£¨ì…˜ ë¹Œë“œ í•˜ëŠ” ë²•
+- í”„ë¡œì íŠ¸ -> ì†ì„± -> ë§ì»¤ -> ëª…ë ¹ì¤„ -> ì¶”ê°€ì˜µì…˜ì¹¸ì— "/integritycheck "ìž…ë ¥ í›„ ì €ìž¥
+- ê°œë°œìž PowerShellì— "msbuild ProcessProtect.sln /p:Configuration=Release,Platform=x64" ìž…ë ¥
+- ì´ëŒ€ë¡œ í–ˆì„ ë•Œ ì•ˆë˜ë©´ ë©”ì¼ ë¶€íƒë“œë¦½ë‹ˆë‹¤.(gusrldlqslek@gmail.com)
 
-#### ºôµå Á¾·á ÈÄ °á°ú¹° À§Ä¡
-- C:\Users\{»ç¿ëÀÚ ÀÌ¸§}\source\repos\wbs-process-protect\x64\Release\ProcessProtect.sys
-#### Å×½ºÆ® ¹æ¹ý
-À©µµ¿ì °í±Þ ½ÃÀÛÀ¸·Î µé¾î°¡¼­ ¼­¸í¾ÈÇÔ ¿É¼ÇÀ¸·Î Àç½ÃÀÛ
--> °ü¸®ÀÚ Ä¿¸ÇµåÃ¢ ¿­±â
-# µå¶óÀÌ¹ö ¼³Ä¡
+#### ë¹Œë“œ ì¢…ë£Œ í›„ ê²°ê³¼ë¬¼ ìœ„ì¹˜
+- C:\Users\{ì‚¬ìš©ìž ì´ë¦„}\source\repos\ProcessProtect\x64\Release\ProcessProtect.sys
+#### í…ŒìŠ¤íŠ¸ ë°©ë²•
+ìœˆë„ìš° ê³ ê¸‰ ì‹œìž‘ìœ¼ë¡œ ë“¤ì–´ê°€ì„œ ì„œëª…ì•ˆí•¨ ì˜µì…˜ìœ¼ë¡œ ìž¬ì‹œìž‘
+-> ê´€ë¦¬ìž ì»¤ë§¨ë“œì°½ ì—´ê¸°
+# ë“œë¼ì´ë²„ ì„¤ì¹˜
 -> rundll32.exe setupapi,InstallHinfSection DefaultInstall 132 C:\Path\To\$ProcessProtect.inf
 -> sc config start= auto
-# µå¶óÀÌ¹ö ½ÇÇà
+# ë“œë¼ì´ë²„ ì‹¤í–‰
 -> sc start ProcessProtect
 
-# µå¶óÀÌ¹ö »óÅÂ È®ÀÎ
+# ë“œë¼ì´ë²„ ìƒíƒœ í™•ì¸
 -> sc query ProcessProtect
 
-# µå¶óÀÌ¹ö ÁßÁö
+# ë“œë¼ì´ë²„ ì¤‘ì§€
 -> sc stop ProcessProtect
 
-# µå¶óÀÌ¹ö »èÁ¦
+# ë“œë¼ì´ë²„ ì‚­ì œ
 -> sc delete ProcessProtect
