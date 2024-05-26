@@ -1,5 +1,6 @@
 #pragma once
-#include "offset.h"
+#include <ntifs.h>
+#include <fltkernel.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -7,10 +8,6 @@
 #define PROCESS_VM_OPERATION    0x0008	// VirtualProtect, WriteProcessMemory
 #define PROCESS_VM_READ         0x0010	// ReadProcessMemory
 #define PROCESS_VM_WRITE        0x0020	// WriteProcessMemory
-
-#define SOURCE "webmail_secure_agent.exe"
-
-
 
 //============================================//
 //======= Pre&Post Callback Functions ========//
@@ -61,30 +58,35 @@ int CompreFilenameWrapWithLength(const UNICODE_STRING FileName, char target[], s
 
 inline OB_PREOP_CALLBACK_STATUS
 PreCallback(
-	PVOID RegistrationContext, 
+	PVOID RegistrationContext,
 	POB_PRE_OPERATION_INFORMATION pOperationInformation
 )
 {	
 	UNREFERENCED_PARAMETER(RegistrationContext);					
 	if (pOperationInformation->Operation == OB_OPERATION_HANDLE_CREATE)
-	{	
-		unsigned long mask = pOperationInformation->Parameters->CreateHandleInformation.OriginalDesiredAccess;						
+	{
+		unsigned long mask = pOperationInformation->Parameters->CreateHandleInformation.OriginalDesiredAccess;
 		if (mask & PROCESS_TERMINATE) // || mask & PROCESS_VM_OPERATION || mask & PROCESS_VM_READ || mask & PROCESS_VM_WRITE
 		{
 			if (mask == 12800 || mask == 2097151) {
-				return;
+				return OB_PREOP_SUCCESS;
 			}
 			PEPROCESS pEproc = (PEPROCESS)pOperationInformation->Object;
 			PUNICODE_STRING pname = { 0, };
 			NTSTATUS status = SeLocateProcessImageName(pEproc, &pname);
 			if (NT_SUCCESS(status))
 			{
-				if (CompreFilenameWrap(*pname, SOURCE))
+				for (int i = 0; i < targetArrayLength; ++i)
 				{
-					pOperationInformation->Parameters->CreateHandleInformation.DesiredAccess = 0;
+					if (CompreFilenameWrap(*pname, protectTargets[i]))
+					{
+						pOperationInformation->Parameters->CreateHandleInformation.DesiredAccess = 0;
+						break;
+
+					}
 				}
 			}
-		}			
+		}
 	}
 	return OB_PREOP_SUCCESS;
 }

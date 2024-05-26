@@ -29,9 +29,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="offset.h">
-      <Filter>Source Files</Filter>
-    </ClInclude>
     <ClInclude Include="common.h">
       <Filter>Source Files</Filter>
     </ClInclude>

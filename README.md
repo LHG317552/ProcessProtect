@@ -15,7 +15,7 @@
 
 #### 솔루션 빌드 하는 법
 - 프로젝트 -> 속성 -> 링커 -> 명령줄 -> 추가옵션칸에 "/integritycheck "입력 후 저장
-- Command Line Prompt에 "msbuild ProcessProtect.sln /p:Configuration=Release,Platform=x64" 입력
+- 개발자 PowerShell에 "msbuild ProcessProtect.sln /p:Configuration=Release,Platform=x64" 입력
 - 이대로 했을 때 안되면 메일 부탁드립니다.(gusrldlqslek@gmail.com)
 
 #### 빌드 종료 후 결과물 위치
